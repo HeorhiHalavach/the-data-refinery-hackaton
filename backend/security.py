@@ -22,11 +22,22 @@ def sanitize_image(file_bytes: bytes, true_mime: str) -> bytes:
         img_format = format_map.get(true_mime, 'JPEG')
 
         img = Image.open(io.BytesIO(file_bytes))
+
+        img.thumbnail((1920, 1080), Image.Resampling.LANCZOS)
+
+        if img.mode in ('RGBA', 'P') and img_format == 'JPEG':
+            img = img.convert('RGB')
+
         clean_img = Image.new(img.mode, img.size)
         clean_img.putdata(list(img.getdata()))
 
         out = io.BytesIO()
-        clean_img.save(out, format=img_format)
+        
+        if img_format == 'JPEG':
+            clean_img.save(out, format=img_format, optimize=True, quality=85)
+        else:
+            clean_img.save(out, format=img_format, optimize=True)
+
         return out.getvalue()
     except Exception:
         raise SecurityThreatError("Corrupted image data or fake extension")
