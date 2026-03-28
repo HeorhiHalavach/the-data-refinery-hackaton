@@ -20,8 +20,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 def sensitive_data(text: str) -> str:
-    text = re.sub(r"[\w\.-]+@[\w\.-]+\.\w+", "Hidden_email", text)
-    text = re.sub(r'\+?\d{10,12}', 'Hidden_phone', text)
+    text = re.sub(r"[\w\.-]+@[\w\.-]+\.\w+", "[Hidden_email]", text)
+    text = re.sub(r'\+?\d{10,12}', '[Hidden_phone]', text)
     return text
 def process_file_content(filename: str, file_bytes: bytes, true_mime: str):
     if true_mime == "text/plain" and not filename.endswith(".csv"):
