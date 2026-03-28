@@ -36,6 +36,7 @@ export function RefineryProvider({ children }) {
         body: formData,
       });
       const data = await response.json();
+      console.log("Received from backend:", data);
 
       if (data.extracted_data && data.extracted_data.status === 'error') {
         setError(data.extracted_data.message || "Security threat detected!");
