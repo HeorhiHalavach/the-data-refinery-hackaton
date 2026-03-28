@@ -1,7 +1,6 @@
 import io
 import csv
 from PIL import Image
-
 from exceptions import SecurityThreatError
 
 def is_pdf_safe(file_bytes: bytes) -> bool:
