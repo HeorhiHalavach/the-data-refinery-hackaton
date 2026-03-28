@@ -4,9 +4,17 @@ import io
 from pypdf import PdfReader
 import easyocr
 import magic
+from starlette.middleware.cors import CORSMiddleware
+
 app = FastAPI(title="Data Refinery API")
 ai_reader = easyocr.Reader(["en", "pl", "de", "fr", "ru"])
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[""],
+    allow_credentials=True,
+    allow_methods=[""],
+    allow_headers=["*"],
+)
 def process_file_content(filename: str, file_bytes: bytes, true_mime: str):
     if true_mime == "text/plain" and not filename.endswith(".csv"):
         text = file_bytes.decode('utf-8')
