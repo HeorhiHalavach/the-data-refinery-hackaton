@@ -25,8 +25,8 @@ app.add_middleware(
 app.add_exception_handler(SecurityThreatError, security_exception_handler)
 
 def sensitive_data(text: str) -> str:
-    text = re.sub(r"[\w\.-]+@[\w\.-]+\.\w+", "Hidden_email", text)
-    text = re.sub(r'\+?\d{10,12}', 'Hidden_phone', text)
+    text = re.sub(r"[\w\.-]+@[\w\.-]+\.\w+", "[Hidden_email]", text)
+    text = re.sub(r'\+?\d{10,12}', '[Hidden_phone]', text)
     return text
 
 def process_file_content(filename: str, file_bytes: bytes, true_mime: str):
