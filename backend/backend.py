@@ -9,8 +9,6 @@ from security import *
 import re
 import uuid
 from datetime import datetime, timezone
-from exceptions import security_exception_handler 
-
 from exceptions import SecurityThreatError, security_exception_handler
 
 app = FastAPI(title="Data Refinery API")
