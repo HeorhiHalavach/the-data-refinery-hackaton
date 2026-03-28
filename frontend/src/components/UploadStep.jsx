@@ -3,7 +3,6 @@ import { useRefinery } from '../context/RefineryContext';
 
 export default function UploadStep() {
   const { processFile } = useRefinery();
-
   const [dragActive, setDragActive] = useState(false);
   const inputRef = useRef(null);
 
@@ -21,22 +20,22 @@ export default function UploadStep() {
     e.preventDefault();
     e.stopPropagation();
     setDragActive(false);
-    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+    if (e.dataTransfer.files?.[0]) {
       processFile(e.dataTransfer.files[0]);
     }
   };
 
   const handleChange = (e) => {
     e.preventDefault();
-    if (e.target.files && e.target.files[0]) {
+    if (e.target.files?.[0]) {
       processFile(e.target.files[0]);
     }
   };
 
   return (
     <div style={{ textAlign: 'center', animation: 'fadeIn 0.5s' }}>
-      <h2 style={{ fontSize: '24px', marginBottom: '10px' }}>Sanitize Your Data</h2>
-      <p style={{ color: '#6c757d', marginBottom: '30px' }}>
+      <h2 style={{ fontSize: '24px', marginBottom: '10px', color: 'var(--text-primary)' }}>Sanitize Your Data</h2>
+      <p style={{ color: 'var(--text-secondary)', marginBottom: '30px' }}>
         Upload documents or images to remove sensitive PII and hidden metadata.
       </p>
       
@@ -47,12 +46,13 @@ export default function UploadStep() {
         onDrop={handleDrop}
         onClick={() => inputRef.current.click()}
         style={{
-          border: `2px dashed ${dragActive ? '#007aff' : '#dee2e6'}`,
-          backgroundColor: dragActive ? '#f0f7ff' : '#fafafa',
+          border: `2px dashed ${dragActive ? 'var(--accent-color)' : 'var(--border-color)'}`,
+          backgroundColor: dragActive ? 'rgba(0,122,255,0.05)' : 'var(--bg-app)',
+          color: dragActive ? 'var(--accent-color)' : 'var(--text-secondary)',
           borderRadius: '16px',
           padding: '60px 20px',
           cursor: 'pointer',
-          transition: 'all 0.2s ease-in-out',
+          transition: 'all 0.3s ease',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -64,29 +64,25 @@ export default function UploadStep() {
           type="file" 
           onChange={handleChange} 
           style={{ display: 'none' }} 
-          accept=".pdf,.txt,.md,.csv,.jpg,.jpeg,.png,.svg"
+          accept=".pdf,.txt,.md,.csv,.jpg,.jpeg,.png"
         />
         
-        <div style={{ fontSize: '56px', marginBottom: '20px' }}>📂</div>
-        <h3 style={{ margin: '0 0 10px 0', color: '#333' }}>
+        <div style={{ fontSize: '56px', marginBottom: '20px', opacity: dragActive ? 1 : 0.7 }}>📂</div>
+        <h3 style={{ margin: '0 0 10px 0', color: dragActive ? 'var(--accent-color)' : 'var(--text-primary)' }}>
           Drag & drop file here
         </h3>
-        <p style={{ margin: 0, color: '#999', fontSize: '14px' }}>
+        <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '14px' }}>
           or click to browse from your computer
         </p>
         
-        <div style={{ marginTop: '25px', display: 'flex', gap: '10px', flexWrap: 'wrap', justifyContent: 'center' }}>
-          {['PDF', 'TXT', 'CSV', 'IMG', 'SVG'].map(tag => (
-            <span key={tag} style={{ fontSize: '11px', fontWeight: 'bold', backgroundColor: '#eee', padding: '4px 8px', borderRadius: '4px', color: '#666' }}>
+        <div style={{ marginTop: '25px', display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center' }}>
+          {['PDF', 'TXT', 'CSV', 'IMG'].map(tag => (
+            <span key={tag} style={{ fontSize: '11px', fontWeight: 'bold', backgroundColor: 'var(--border-color)', padding: '4px 8px', borderRadius: '4px', color: 'var(--text-secondary)' }}>
               {tag}
             </span>
           ))}
         </div>
       </div>
-
-      <p style={{ marginTop: '20px', fontSize: '13px', color: '#adb5bd' }}>
-        Maximum file size: 10MB. All processing is secure and logged.
-      </p>
     </div>
   );
 }

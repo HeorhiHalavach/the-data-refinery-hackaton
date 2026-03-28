@@ -1,4 +1,4 @@
-import { createContext, useState, useContext } from 'react';
+import { createContext, useState, useContext, useEffect } from 'react';
 
 const RefineryContext = createContext();
 
@@ -11,16 +11,19 @@ export function RefineryProvider({ children }) {
   const [file, setFile] = useState(null);
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
-  const [contextData, setContextData] = useState({ 
-    tags: '', 
-    reviewer: '', 
-    description: '' 
-  });
+  const [contextData, setContextData] = useState({ tags: '', reviewer: '', description: '' });
+  const [theme, setTheme] = useState(localStorage.getItem('refineryTheme') || 'light');
 
+  useEffect(() => {
+    document.body.className = theme === 'dark' ? 'dark-mode' : 'light-mode';
+    localStorage.setItem('refineryTheme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => setTheme(prev => prev === 'light' ? 'dark' : 'light');
 
   const processFile = async (selectedFile) => {
     setFile(selectedFile);
-    setStep(2); 
+    setStep(2);
     setError(null);
     setResult(null);
 
@@ -28,19 +31,19 @@ export function RefineryProvider({ children }) {
     formData.append('file', selectedFile);
 
     try {
-      const response = await fetch('http://localhost:8000/api/v1/process-file', {
+      const response = await fetch('http://localhost:8000/api/v1/refinery/upload', {
         method: 'POST',
         body: formData,
       });
       const data = await response.json();
 
-      if (data.status === 'error' || (data.security_scan && !data.security_scan.is_safe)) {
-        setError(data.message || "File blocked by security system!");
+      if (data.extracted_data && data.extracted_data.status === 'error') {
+        setError(data.extracted_data.message || "Security threat detected!");
       } else {
         setResult(data);
       }
     } catch (err) {
-      setError("Server connection error. Is the backend running?");
+      setError("Server connection failed.");
     } finally {
       setStep(3);
     }
@@ -64,22 +67,19 @@ export function RefineryProvider({ children }) {
     a.download = `Refined_${file?.name || 'data'}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    
-    setStep(5); 
+    setStep(5);
   };
 
   const resetFlow = () => {
-    setFile(null); 
-    setResult(null); 
-    setError(null);
+    setFile(null); setResult(null); setError(null);
     setContextData({ tags: '', reviewer: '', description: '' });
-    setStep(1); 
+    setStep(1);
   };
 
   return (
     <RefineryContext.Provider value={{
       step, setStep, file, result, error, contextData, setContextData,
-      processFile, handleExport, resetFlow
+      processFile, handleExport, resetFlow, theme, toggleTheme
     }}>
       {children}
     </RefineryContext.Provider>
