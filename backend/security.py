@@ -4,8 +4,15 @@ from PIL import Image
 from exceptions import SecurityThreatError
 
 def is_pdf_safe(file_bytes: bytes) -> bool:
-    suspicious_tags = [b'/JavaScript', b'/JS', b'/OpenAction', b'/Launch']
-    return not any(tag in file_bytes for tag in suspicious_tags)
+
+    if not isinstance(file_bytes, bytes):
+        return False
+
+    try:
+        suspicious_tags = [b'/JavaScript', b'/JS', b'/OpenAction', b'/Launch']
+        return not any(tag in file_bytes for tag in suspicious_tags)
+    except Exception:
+        return False
 
 def is_svg_safe(file_bytes: bytes) -> bool:
     try:

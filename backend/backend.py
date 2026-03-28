@@ -24,11 +24,12 @@ app.add_middleware(
 app.add_exception_handler(SecurityThreatError, security_exception_handler)
 
 def sensitive_data(text: str) -> str:
-    text = re.sub(r"[\w\.-]+@[\w\.-]+\.\w+", "[Hidden_email]", text)
-    text = re.sub(r'\+?\d{10,12}', '[Hidden_phone]', text)
     text = re.sub(r'sk-[A-Za-z0-9\-_]{32,}', '[Hidden_openai_key]', text)
     text = re.sub(r'AKIA[0-9A-Z]{16}', '[Hidden_aws_key]', text)
     text = re.sub(r'gh[pousr]_[A-Za-z0-9_]{36}', '[Hidden_github_key]', text)
+    text = re.sub(r"[\w\.-]+@[\w\.-]+\.\w+", "[Hidden_email]", text)
+    text = re.sub(r'\+?\d{10,12}', '[Hidden_phone]', text)
+     
     return text
 def info_noise_removal(text: str) -> str:
     if not text:
