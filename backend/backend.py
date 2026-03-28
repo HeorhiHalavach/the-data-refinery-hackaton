@@ -11,6 +11,8 @@ import uuid
 from datetime import datetime, timezone
 from exceptions import security_exception_handler 
 
+from exceptions import SecurityThreatError, security_exception_handler
+
 app = FastAPI(title="Data Refinery API")
 ai_reader = easyocr.Reader(["en", "pl", "de", "fr"])
 app.add_middleware(
