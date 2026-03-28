@@ -38,6 +38,9 @@ def process_file_content(filename: str, file_bytes: bytes, true_mime: str):
               piece_of_text = i[1]
               done_text += piece_of_text + " "
         return {"status": "success", "type": "image", "content": done_text.strip()}
+    elif true_mime in ('application/x-empty'):
+        warning = "Your file is empty, why would you want to proceed?"
+        return {warning}
     else:
         return {"status": "error", "message": f"Unsupported type of file: {true_mime}"}
 
@@ -46,7 +49,7 @@ async def upload_file(file: UploadFile = File(...)):
     file_bytes = await file.read()
     true_mime = magic.from_buffer(file_bytes[:2048], mime=True)
 
-    allowed_mimes = ['application/pdf', 'text/csv', 'text/plain', 'image/jpeg', 'image/png', 'image/jpg']
+    allowed_mimes = ['application/pdf', 'text/csv', 'text/plain', 'image/jpeg', 'image/png', 'image/jpg', 'text/txt', 'text/md', 'application/x-empty']
 
     if true_mime not in allowed_mimes:
         return {
