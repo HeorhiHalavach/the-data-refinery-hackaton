@@ -26,8 +26,17 @@ app.add_exception_handler(SecurityThreatError, security_exception_handler)
 def sensitive_data(text: str) -> str:
     text = re.sub(r"[\w\.-]+@[\w\.-]+\.\w+", "[Hidden_email]", text)
     text = re.sub(r'\+?\d{10,12}', '[Hidden_phone]', text)
+    text = re.sub(r'sk-[A-Za-z0-9\-_]{32,}', '[Hidden_openai_key]', text)
+    text = re.sub(r'AKIA[0-9A-Z]{16}', '[Hidden_aws_key]', text)
+    text = re.sub(r'gh[pousr]_[A-Za-z0-9_]{36}', '[Hidden_github_key]', text)
     return text
-
+def info_noise_removal(text: str) -> str:
+    if not text:
+        return ""
+    text = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]', '', text)
+    text = re.sub(r'[ \t]+', ' ', text)
+    text = re.sub(r'\n{3,}', '\n\n', text)
+    return text.strip()
 def process_file_content(filename: str, file_bytes: bytes, true_mime: str):
     if true_mime == 'application/x-empty':
         raise SecurityThreatError("Your file is empty.")
@@ -100,7 +109,8 @@ async def upload_file(file: UploadFile = File(...), operator_context: str = Form
     refined_data = process_file_content(file.filename, file_bytes, true_mime)
 
     if "content" in refined_data and isinstance(refined_data["content"], str):
-        refined_data["content"] = sensitive_data(refined_data["content"])
+        cleaned_text = info_noise_removal(refined_data["content"])
+        refined_data["content"] = sensitive_data(cleaned_text)
 
     standardized_response = {
         "metadata": {
