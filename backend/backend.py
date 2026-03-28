@@ -4,21 +4,17 @@ import io
 from pypdf import PdfReader
 import easyocr
 import magic
-from fastapi.middleware.cors import CORSMiddleware # Исправлен импорт
-
+from starlette.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="Data Refinery API")
-# Инициализация OCR (лучше вынести за пределы функций, как у тебя и сделано)
-ai_reader = easyocr.Reader(["en", "pl", "de"])
-# ИСПРАВЛЕННЫЙ БЛОК CORS
+ai_reader = easyocr.Reader(["en", "pl", "de", "fr"])
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"], # Разрешаем всем (для хакатона это ок)
+    allow_origins=["*"],
     allow_credentials=True,
-    allow_methods=["*"], # Разрешаем POST, GET и т.д.
+    allow_methods=["*"],
     allow_headers=["*"],
 )
-
 def process_file_content(filename: str, file_bytes: bytes, true_mime: str):
     if true_mime == "text/plain" and not filename.endswith(".csv"):
         text = file_bytes.decode('utf-8')
@@ -42,7 +38,8 @@ def process_file_content(filename: str, file_bytes: bytes, true_mime: str):
               piece_of_text = i[1]
               done_text += piece_of_text + " "
         return {"status": "success", "type": "image", "content": done_text.strip()}
-    return {"status": "error", "message": f"Unsupported type of file: {true_mime}"}
+    else:
+        return {"status": "error", "message": f"Unsupported type of file: {true_mime}"}
 
 @app.post("/api/v1/refinery/upload")
 async def upload_file(file: UploadFile = File(...)):
