@@ -1,6 +1,5 @@
 from fastapi import Request
 from fastapi.responses import JSONResponse
-from security import SecurityThreatError
 
 class SecurityThreatError(Exception):
     def __init__(self, message: str):
