@@ -2,6 +2,10 @@ import io
 import csv
 from PIL import Image
 
+class SecurityThreatError(Exception):
+    def __init__(self, message: str):
+        self.message = message
+
 def is_pdf_safe(file_bytes: bytes) -> bool:
     suspicious_tags = [b'/JavaScript', b'/JS', b'/OpenAction', b'/Launch']
     return not any(tag in file_bytes for tag in suspicious_tags)
