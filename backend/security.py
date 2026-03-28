@@ -2,9 +2,7 @@ import io
 import csv
 from PIL import Image
 
-class SecurityThreatError(Exception):
-    def __init__(self, message: str):
-        self.message = message
+from exceptions import SecurityThreatError
 
 def is_pdf_safe(file_bytes: bytes) -> bool:
     suspicious_tags = [b'/JavaScript', b'/JS', b'/OpenAction', b'/Launch']
@@ -31,7 +29,7 @@ def sanitize_image(file_bytes: bytes, true_mime: str) -> bytes:
         clean_img.save(out, format=img_format)
         return out.getvalue()
     except Exception:
-        raise ValueError("Corrupted image data")
+        raise SecurityThreatError("Corrupted image data or fake extension")
 
 def sanitize_csv_injection(file_bytes: bytes) -> bytes:
     try:
@@ -46,4 +44,4 @@ def sanitize_csv_injection(file_bytes: bytes) -> bytes:
 
         return out.getvalue().encode('utf-8')
     except Exception:
-        return file_bytes
+        raise SecurityThreatError("Failed to parse and sanitize CSV file. Possible corruption.")
