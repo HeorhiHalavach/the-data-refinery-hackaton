@@ -80,7 +80,7 @@ export default function ContextStep() {
           Back
         </button>
         <button 
-          onClick={handleExport} 
+          onClick={() => setStep(5)}
           style={{ 
             padding: '12px 24px', 
             backgroundColor: 'var(--safe-border)',

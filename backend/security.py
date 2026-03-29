@@ -1,12 +1,18 @@
 import io
 import csv
 from PIL import Image
-
 from exceptions import SecurityThreatError
 
 def is_pdf_safe(file_bytes: bytes) -> bool:
-    suspicious_tags = [b'/JavaScript', b'/JS', b'/OpenAction', b'/Launch']
-    return not any(tag in file_bytes for tag in suspicious_tags)
+
+    if not isinstance(file_bytes, bytes):
+        return False
+
+    try:
+        suspicious_tags = [b'/JavaScript', b'/JS', b'/OpenAction', b'/Launch']
+        return not any(tag in file_bytes for tag in suspicious_tags)
+    except Exception:
+        return False
 
 def is_svg_safe(file_bytes: bytes) -> bool:
     try:
@@ -22,11 +28,22 @@ def sanitize_image(file_bytes: bytes, true_mime: str) -> bytes:
         img_format = format_map.get(true_mime, 'JPEG')
 
         img = Image.open(io.BytesIO(file_bytes))
+
+        img.thumbnail((1920, 1080), Image.Resampling.LANCZOS)
+
+        if img.mode in ('RGBA', 'P') and img_format == 'JPEG':
+            img = img.convert('RGB')
+
         clean_img = Image.new(img.mode, img.size)
         clean_img.putdata(list(img.getdata()))
 
         out = io.BytesIO()
-        clean_img.save(out, format=img_format)
+        
+        if img_format == 'JPEG':
+            clean_img.save(out, format=img_format, optimize=True, quality=85)
+        else:
+            clean_img.save(out, format=img_format, optimize=True)
+
         return out.getvalue()
     except Exception:
         raise SecurityThreatError("Corrupted image data or fake extension")
