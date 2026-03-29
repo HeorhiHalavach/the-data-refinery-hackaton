@@ -6,6 +6,7 @@
 #  The Data Refinery — Prototyp systemu sanityzacji danych
 
 ##  O projekcie
+
 **The Data Refinery** to bezpieczny i inteligentny gateway zaprojektowany do transformacji surowych, nieustrukturyzowanych danych (dokumentów i grafik) w ustandaryzowany, czysty format JSON, gotowy do dalszego przetwarzania. 
 
 System opiera się na trzech głównych filarach: **bezpieczeństwie** (blokowanie złośliwych payloadów), **higienie danych** (usuwanie danych wrażliwych PII i ukrytych metadanych) oraz **strukturyzacji**.
@@ -252,4 +253,3 @@ pytest test_backend.py
 *Tests cover: XSS detection in SVGs, malicious PDF blocking, CSV sanitization, and the accuracy of PII redaction.*
 
 ---
-
