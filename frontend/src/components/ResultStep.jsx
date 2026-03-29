@@ -37,6 +37,23 @@ export default function ResultStep() {
     );
   }
 
+  // Функция для безопасного рендера контента (чтобы не было ошибки с объектами)
+  const renderContent = (content) => {
+    if (!content) return null;
+    
+    // Если это массив (например, распарсенный CSV)
+    if (Array.isArray(content)) {
+      return content.map(row => Object.values(row).join(', ')).join('\n');
+    }
+    
+    // Если это какой-то другой объект, превращаем в строку, чтобы React не падал
+    if (typeof content === 'object') {
+      return JSON.stringify(content, null, 2);
+    }
+    
+    return content;
+  };
+
   return (
     <div style={{ animation: 'fadeIn 0.5s' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '30px' }}>
@@ -105,7 +122,7 @@ export default function ResultStep() {
             border: '1px solid var(--border-color)',
             whiteSpace: 'pre-wrap'
           }}>
-            {result.extracted_data.content}
+            {renderContent(result.extracted_data.content)}
           </div>
         </div>
       )}
