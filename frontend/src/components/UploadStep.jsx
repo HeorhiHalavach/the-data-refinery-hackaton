@@ -76,7 +76,7 @@ export default function UploadStep() {
         </p>
         
         <div style={{ marginTop: '25px', display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center' }}>
-          {['PDF', 'TXT', 'CSV', 'IMG'].map(tag => (
+          {['PDF', 'TXT', 'CSV' , 'MD' , 'SVG' ,'JPG' , 'JPEG' , 'PNG' ].map(tag => (
             <span key={tag} style={{ fontSize: '11px', fontWeight: 'bold', backgroundColor: 'var(--border-color)', padding: '4px 8px', borderRadius: '4px', color: 'var(--text-secondary)' }}>
               {tag}
             </span>
