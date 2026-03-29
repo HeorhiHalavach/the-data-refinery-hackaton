@@ -32,3 +32,5 @@ build/
 *.log
 tmp/
 temp/
+"PreviewVideo.mp4" 
+"test_data/test_exe.exe" 

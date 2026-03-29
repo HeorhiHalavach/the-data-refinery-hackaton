@@ -16,7 +16,7 @@ System opiera się na trzech głównych filarach: **bezpieczeństwie** (blokowan
 ##  Wideo demonstracyjne
 
 Obejrzyj pełny przegląd naszego systemu, w tym proces transformacji danych oraz blokowanie złośliwych payloadów w czasie rzeczywistym, klikając tutaj:
-**[Link do YouTube / Google Drive]**
+**Google Drive: https://drive.google.com/file/d/1ENYEE13q0mCfhnK0wXpLpAvrH0DPHrb3/view?usp=sharing**
 
 ---
 
@@ -144,7 +144,7 @@ The system focuses on three main pillars: **security** (preventing malicious pay
 ##  Demo Video
 
 Watch our full system walkthrough, including the data transformation process and live security payload blocking here:
-**[Link to YouTube / Google Drive]**
+**Google Drive: https://drive.google.com/file/d/1ENYEE13q0mCfhnK0wXpLpAvrH0DPHrb3/view?usp=sharing**
 
 ---
 
