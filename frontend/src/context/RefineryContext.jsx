@@ -31,7 +31,8 @@ export function RefineryProvider({ children }) {
     formData.append('file', selectedFile);
 
     try {
-      const response = await fetch('http://localhost:8000/api/v1/refinery/upload', {
+      const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+      const response = await fetch(`${apiBase}/api/v1/refinery/upload`, {
         method: 'POST',
         body: formData,
       });
