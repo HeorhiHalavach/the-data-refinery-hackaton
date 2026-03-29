@@ -91,7 +91,7 @@ export default function ContextStep() {
             cursor: 'pointer' 
           }}
         >
-          💾 Approve & Export JSON
+           Approve & Export JSON
         </button>
       </div>
     </div>

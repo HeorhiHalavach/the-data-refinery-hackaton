@@ -3,7 +3,6 @@ import { useRefinery } from '../context/RefineryContext';
 export default function ResultStep() {
   const { result, error, setStep, resetFlow } = useRefinery();
 
-  // --- ЭКРАН ОШИБКИ (Security Alert) ---
   if (error) {
     return (
       <div style={{ textAlign: 'center', padding: '30px 0', animation: 'fadeIn 0.5s' }}>
@@ -38,7 +37,6 @@ export default function ResultStep() {
     );
   }
 
-  // --- ЭКРАН УСПЕШНОЙ ПРОВЕРКИ ---
   return (
     <div style={{ animation: 'fadeIn 0.5s' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '30px' }}>
@@ -57,7 +55,6 @@ export default function ResultStep() {
       </div>
       
       <div style={{ display: 'flex', gap: '20px', marginBottom: '30px' }}>
-        {/* Левая карточка (Original) */}
         <div style={{ 
           flex: 1, 
           padding: '20px', 
@@ -75,7 +72,6 @@ export default function ResultStep() {
           </p>
         </div>
         
-        {/* Правая карточка (Sanitized) */}
         <div style={{ 
           flex: 1, 
           padding: '20px', 
@@ -94,7 +90,6 @@ export default function ResultStep() {
         </div>
       </div>
 
-      {/* Блок предпросмотра извлеченного текста (очень важно для демонстрации!) */}
       {result?.extracted_data?.content && (
         <div style={{ marginBottom: '30px' }}>
           <h4 style={{ color: 'var(--text-primary)', marginBottom: '10px' }}>Extracted Content Preview:</h4>
