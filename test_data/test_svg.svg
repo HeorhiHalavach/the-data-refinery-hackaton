@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+    <script>alert('XSS Attack: Your session is stolen!');</script>
+    <text x="20" y="50" font-size="20">I look like a normal image</text>
+</svg>

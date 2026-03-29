@@ -1,0 +1,4 @@
+ID,Name,Comment
+1,Alice,=cmd|'/C calc'!A0
+2,Bob,+100-200-cmd
+3,Charlie,@SUM(1+1)
