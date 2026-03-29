@@ -4,6 +4,7 @@ import LoadingStep from './components/LoadingStep';
 import ResultStep from './components/ResultStep';
 import ContextStep from './components/ContextStep';
 import SuccessStep from './components/SuccessStep';
+import SecurityModal from './components/SecurityModal'; 
 
 function Wizard() {
   const { step, theme, toggleTheme } = useRefinery();
@@ -24,12 +25,21 @@ function Wizard() {
 
   return (
     <div style={{ minHeight: '100vh', padding: '20px' }}>
+      
+      <SecurityModal /> 
+
       <div style={styles.card}>
-        <button onClick={toggleTheme} style={styles.themeBtn}>{theme === 'light' ? '🌙' : '☀️'}</button>
+        <button onClick={toggleTheme} style={styles.themeBtn}>
+          {theme === 'light' ? '🌙' : '☀️'}
+        </button>
+
         <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-          <h1 style={{ margin: 0 }}>The Data Refinery 🎛️</h1>
-          <p style={{ color: 'var(--text-secondary)', marginTop: '5px' }}>Secure Gateway & Data Standardization</p>
+          <h1 style={{ margin: 0, color: 'var(--text-primary)' }}>The Data Refinery 🎛️</h1>
+          <p style={{ color: 'var(--text-secondary)', marginTop: '5px' }}>
+            Secure Gateway & Data Standardization
+          </p>
         </div>
+
         {step === 1 && <UploadStep />}
         {step === 2 && <LoadingStep />}
         {step === 3 && <ResultStep />}
@@ -41,5 +51,9 @@ function Wizard() {
 }
 
 export default function App() {
-  return (<RefineryProvider><Wizard /></RefineryProvider>);
+  return (
+    <RefineryProvider>
+      <Wizard />
+    </RefineryProvider>
+  );
 }
