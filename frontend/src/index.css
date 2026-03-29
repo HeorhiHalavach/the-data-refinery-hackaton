@@ -1,0 +1,40 @@
+:root {
+  --bg-app: #f8f9fa;
+  --bg-card: #ffffff;
+  --text-primary: #2c3e50;
+  --text-secondary: #6c757d;
+  --border-color: #eaeaea;
+  --accent-color: #007aff;
+  --safe-bg: #f4fbf7;
+  --safe-border: #40c057;
+  --safe-text: #2b8a3e;
+  --error-bg: #fff5f5;
+  --error-border: #ffc9c9;
+  --error-text: #c92a2a;
+}
+
+body.dark-mode {
+  --bg-app: #121212;
+  --bg-card: #1e1e1e;
+  --text-primary: #f8f9fa;
+  --text-secondary: #adb5bd;
+  --border-color: #333333;
+  --accent-color: #0a84ff;
+  --safe-bg: #1c2a1c;
+  --safe-border: #40c057;
+  --safe-text: #69db7c;
+  --error-bg: #2a1c1c;
+  --error-border: #e03131;
+  --error-text: #ff8787;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+}
+
+@keyframes spin { 100% { transform: rotate(360deg); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
