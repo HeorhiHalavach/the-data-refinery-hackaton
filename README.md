@@ -1,3 +1,27 @@
+# The Data Refinery
+
+**Frames from the demo recording — the gateway doing its three jobs.**
+*Kadry z nagrania demo — brama przy trzech swoich zadaniach.*
+
+**1. It refuses.** An executable dropped into the upload box never reaches a parser: the
+extension is not on the allow-list, the file structure is recognised as an executable, and the
+session is cleared instead of continued.
+
+![Malware Blocked: unsupported extension, prohibited file structure, session cleared](docs/screens/blocked.png)
+
+**2. A human adds the context a file cannot carry.** Classification tags, the operator's name
+and a package description are attached before anything is exported — the one step deliberately
+left to a person.
+
+![Context Layer Enrichment: classification tags, operator name, package description](docs/screens/context.png)
+
+**3. It hands back clean JSON.** `is_safe` and `sanitized` are part of the output, and the
+extracted text has already lost what it should never carry: the e-mail, the phone number and
+the AWS key are `[Hidden_email]`, `[Hidden_phone]`, `[Hidden_aws_key]`.
+
+![Package Ready: final JSON with is_safe true and PII replaced by placeholders](docs/screens/package.png)
+
+---
 
 ---------------
 # POLSKA WERSJA
