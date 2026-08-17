@@ -253,3 +253,38 @@ pytest test_backend.py
 *Tests cover: XSS detection in SVGs, malicious PDF blocking, CSV sanitization, and the accuracy of PII redaction.*
 
 ---
+---
+
+## My part in this
+
+A team of four over one hackathon weekend; 18 of the 67 commits are mine. Mine were the
+**security layer and the data that proves it works**:
+
+- **`backend/security.py`** — the four checks the whole pitch rests on:
+
+  | Function | What it does |
+  |---|---|
+  | `is_pdf_safe` | rejects a PDF containing `/JavaScript`, `/JS`, `/OpenAction` or `/Launch` |
+  | `is_svg_safe` | rejects `<script`, `onload=`, `onerror=`, `javascript:` |
+  | `sanitize_image` | **rebuilds the image pixel by pixel** into a fresh object, which is what actually removes EXIF and anything appended past the image data — then caps it at 1920×1080 and re-encodes |
+  | `sanitize_csv_injection` | prefixes any cell starting with `=`, `+`, `-` or `@` with `'`, so a spreadsheet opens it as text instead of a formula |
+
+- **`backend/exceptions.py`** — `SecurityThreatError`, so a file that cannot be cleaned
+  **stops** instead of continuing half-processed. Every function also fails closed: handed
+  something that is not `bytes`, it returns `False` rather than assuming the best.
+
+- **`test_data/`** — the eight fixtures, including `hacked_pdf.pdf`. A security claim with no
+  malicious file to point at is a slogan.
+
+- **the documentation** — this README in both languages.
+
+### What I would fix in my own part
+
+- **the PDF and SVG checks are substring matches.** They catch the payloads a demo throws at
+  them and would miss an entity-encoded `javascript:` or a tag hidden inside a compressed PDF
+  object stream. A real gateway parses the file structure instead of searching the bytes;
+- **the PDF test is missing its other half.** `test_is_pdf_safe` only asserts that a malicious
+  PDF is rejected — nothing asserts a clean one passes, and the variable holding the malicious
+  bytes is even named `safe_pdf`. A version of `is_pdf_safe` that returned `False` for
+  *everything* would keep that test green, which means the test does not yet prove the check
+  works.
